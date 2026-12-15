@@ -35,7 +35,7 @@ function parseTime(t) {
   return NaN;
 }
 function fmtGap(ms) {
-  if (!isFinite(ms) || ms <= 0) return '';
+  if (!isFinite(ms) || ms < 0) return '';
   const tenths = Math.round(ms / 100);
   const sec = tenths / 10;
   if (sec < 60) return '+ ' + sec.toFixed(1) + ' s';
@@ -165,7 +165,7 @@ function defaultSponsor() {
 /* ---------- drawing ---------- */
 const imgCache = {};
 function loadImg(src) {
-  if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  if (!imgCache[src]) imgCache[src] = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
   return imgCache[src];
 }
 function para(ctx, x, y, w, h, color, flatLeft, flatRight) {
@@ -186,9 +186,9 @@ function fitText(ctx, text, maxW, size) {
 }
 async function render(canvas, fmtKey, sponsorId, rows, title) {
   const f = S.cfg.formats[fmtKey];
+  const bg = await loadImg('templates/' + f.file.replace('{id}', sponsorId));
   canvas.width = f.width; canvas.height = f.height;
   const ctx = canvas.getContext('2d');
-  const bg = await loadImg('templates/' + f.file.replace('{id}', sponsorId));
   ctx.drawImage(bg, 0, 0, f.width, f.height);
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#000';

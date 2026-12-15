@@ -4,9 +4,36 @@
     "editUrl": "https://www.canva.com/d/hXyn6Rs9PLHLYmP"
   },
   "sponsors": [
-    { "id": "eliotec", "name": "Eliotec", "psDefault": [1, 4, 7, 10] },
-    { "id": "meg", "name": "MEG", "psDefault": [2, 5, 8, 11] },
-    { "id": "asti", "name": "Asti Global Insurance", "psDefault": [3, 6, 9, 12] }
+    {
+      "id": "eliotec",
+      "name": "Eliotec",
+      "psDefault": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "meg",
+      "name": "MEG",
+      "psDefault": [
+        2,
+        5,
+        8,
+        11
+      ]
+    },
+    {
+      "id": "asti",
+      "name": "Asti Global Insurance",
+      "psDefault": [
+        3,
+        6,
+        9,
+        12
+      ]
+    }
   ],
   "formats": {
     "story": {
@@ -14,20 +41,72 @@
       "width": 1080,
       "height": 1920,
       "file": "story-{id}.jpg",
-      "title": { "top": 108, "left": 144, "width": 792, "size": 80, "lineHeight": 1.24, "maxHeight": 230 },
-      "rows": { "top": 371, "bottom": 1008, "rowHeight": 108, "defaultCount": 5, "maxCount": 8 },
-      "cols": { "posLeft": 93, "posWidth": 144, "squareWidth": 90, "nameLeft": 223, "nameWidth": 590, "timeLeft": 797, "timeWidth": 188, "squareRight": 985 },
-      "fonts": { "pos": 48, "name": 43, "time": 37 }
+      "title": {
+        "top": 108,
+        "left": 144,
+        "width": 792,
+        "size": 80,
+        "lineHeight": 1.24,
+        "maxHeight": 230
+      },
+      "rows": {
+        "top": 371,
+        "bottom": 1008,
+        "rowHeight": 108,
+        "defaultCount": 5,
+        "maxCount": 8
+      },
+      "cols": {
+        "posLeft": 93,
+        "posWidth": 144,
+        "squareWidth": 90,
+        "nameLeft": 223,
+        "nameWidth": 590,
+        "timeLeft": 797,
+        "timeWidth": 188,
+        "squareRight": 985
+      },
+      "fonts": {
+        "pos": 48,
+        "name": 43,
+        "time": 37
+      }
     },
     "post": {
       "label": "Post",
       "width": 1080,
       "height": 1350,
       "file": "post-{id}.jpg",
-      "title": { "top": 34, "left": 144, "width": 792, "size": 54, "lineHeight": 1.2, "maxHeight": 140 },
-      "rows": { "top": 178, "bottom": 486, "rowHeight": 54, "defaultCount": 5, "maxCount": 5 },
-      "cols": { "posLeft": 93, "posWidth": 144, "squareWidth": 90, "nameLeft": 223, "nameWidth": 590, "timeLeft": 797, "timeWidth": 188, "squareRight": 985 },
-      "fonts": { "pos": 32, "name": 29, "time": 26 }
+      "title": {
+        "top": 30,
+        "left": 144,
+        "width": 792,
+        "size": 48,
+        "lineHeight": 1.2,
+        "maxHeight": 122
+      },
+      "rows": {
+        "top": 162,
+        "bottom": 488,
+        "rowHeight": 58,
+        "defaultCount": 5,
+        "maxCount": 5
+      },
+      "cols": {
+        "posLeft": 93,
+        "posWidth": 144,
+        "squareWidth": 90,
+        "nameLeft": 223,
+        "nameWidth": 590,
+        "timeLeft": 797,
+        "timeWidth": 188,
+        "squareRight": 985
+      },
+      "fonts": {
+        "pos": 34,
+        "name": 31,
+        "time": 28
+      }
     }
   }
 }

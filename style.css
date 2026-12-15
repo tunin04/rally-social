@@ -51,6 +51,7 @@ a{color:var(--acc)}
 .tpl.on{border:2px solid var(--acc);padding:5px}
 .preview .stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;justify-content:center}
 #out{width:100%;max-width:380px;height:auto;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.15);background:#fff}
+.status[hidden]{display:none}
 .status{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:8px;font-weight:600}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 details summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px}
