@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally social</title>
+<meta name="description" content="Crea storie e post Instagram con le classifiche FICR del rally, dai template Canva.">
+<meta name="theme-color" content="#e55117">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Rally social</h1>
+    <p class="sub">Classifiche FICR in diretta, pronte per Instagram</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="controls">
+    <div class="card">
+      <div class="row-between">
+        <h2>Rally</h2>
+        <button id="refresh" class="ghost" type="button" title="Ricarica i dati FICR">Aggiorna</button>
+      </div>
+      <select id="event" aria-label="Rally"></select>
+      <p id="eventInfo" class="muted"></p>
+      <select id="race" aria-label="Gara" hidden></select>
+    </div>
+
+    <div class="card">
+      <h2>Classifica</h2>
+      <div id="stages" class="chips" role="listbox" aria-label="Prova"></div>
+      <div id="kindWrap" class="seg" hidden>
+        <button type="button" data-kind="stage" class="on">Della prova</button>
+        <button type="button" data-kind="after">Generale dopo la prova</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Formato</h2>
+      <div id="format" class="seg">
+        <button type="button" data-fmt="story" class="on">Storia 9:16</button>
+        <button type="button" data-fmt="post">Post 4:5</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Template</h2>
+        <a id="canvaLink" class="small" href="#" target="_blank" rel="noopener">Apri in Canva</a>
+      </div>
+      <div id="templates" class="templates"></div>
+    </div>
+
+    <details class="card" id="more">
+      <summary>Altre opzioni</summary>
+      <label>Titolo
+        <textarea id="title" rows="2"></textarea>
+      </label>
+      <button id="resetTitle" type="button" class="ghost small">Titolo automatico</button>
+      <div class="grid2">
+        <label>Righe
+          <select id="count"></select>
+        </label>
+        <label>Classe
+          <select id="cls"><option value="">Tutte</option></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="live"> Aggiorna da solo ogni 30 secondi</label>
+    </details>
+  </section>
+
+  <section class="preview">
+    <div class="stage">
+      <canvas id="out" width="1080" height="1920"></canvas>
+      <div id="status" class="status" hidden></div>
+    </div>
+    <div class="actions">
+      <button id="share" type="button" class="primary">Condividi</button>
+      <button id="download" type="button">Scarica PNG</button>
+    </div>
+    <p id="stamp" class="muted center"></p>
+  </section>
+</main>
+
+<footer class="wrap muted small">Dati: apirally.ficr.it · Template: Canva "Classifiche storia"</footer>
+<script src="app.js"></script>
+</body>
+</html>
