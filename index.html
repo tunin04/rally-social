@@ -53,10 +53,13 @@
 
     <div class="card">
       <div class="row-between">
-        <h2>Template</h2>
-        <a id="canvaLink" class="small" href="#" target="_blank" rel="noopener">Apri in Canva</a>
+        <h2>Sponsor</h2>
+        <button id="sponsorAuto" class="ghost small" type="button" title="Torna allo sponsor previsto per la prova">Automatico</button>
       </div>
-      <div id="templates" class="templates"></div>
+      <p class="muted">Scelto: <b id="sponsorNow"></b></p>
+      <input id="sponsorSearch" type="search" placeholder="Cerca sponsor…" aria-label="Cerca sponsor" autocomplete="off">
+      <div id="sponsors" class="sponsors"></div>
+      <p class="muted small">Loghi dalla cartella Canva "Loghi Sponsor" · <a id="canvaLink" href="#" target="_blank" rel="noopener">template in Canva</a></p>
     </div>
 
     <details class="card" id="more">

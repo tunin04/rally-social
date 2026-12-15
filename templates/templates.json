@@ -3,44 +3,12 @@
     "title": "Classifiche storia",
     "editUrl": "https://www.canva.com/d/hXyn6Rs9PLHLYmP"
   },
-  "sponsors": [
-    {
-      "id": "eliotec",
-      "name": "Eliotec",
-      "psDefault": [
-        1,
-        4,
-        7,
-        10
-      ]
-    },
-    {
-      "id": "meg",
-      "name": "MEG",
-      "psDefault": [
-        2,
-        5,
-        8,
-        11
-      ]
-    },
-    {
-      "id": "asti",
-      "name": "Asti Global Insurance",
-      "psDefault": [
-        3,
-        6,
-        9,
-        12
-      ]
-    }
-  ],
   "formats": {
     "story": {
       "label": "Storia",
       "width": 1080,
       "height": 1920,
-      "file": "story-{id}.jpg",
+      "file": "story-base.jpg",
       "title": {
         "top": 108,
         "left": 144,
@@ -70,13 +38,20 @@
         "pos": 48,
         "name": 43,
         "time": 37
+      },
+      "sponsorSlot": {
+        "left": 36,
+        "bottom": 1880,
+        "width": 640,
+        "height": 330,
+        "pad": 10
       }
     },
     "post": {
       "label": "Post",
       "width": 1080,
       "height": 1350,
-      "file": "post-{id}.jpg",
+      "file": "post-base.jpg",
       "title": {
         "top": 30,
         "left": 144,
@@ -106,7 +81,19 @@
         "pos": 34,
         "name": 31,
         "time": 28
+      },
+      "sponsorSlot": {
+        "left": 36,
+        "bottom": 1310,
+        "width": 640,
+        "height": 330,
+        "pad": 10
       }
     }
+  },
+  "sponsorsFile": "sponsors.json",
+  "sponsorFolder": {
+    "title": "Loghi Sponsor",
+    "canvaWorkDesign": "DAHdz_9Lslk"
   }
 }

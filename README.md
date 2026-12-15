@@ -4,11 +4,13 @@ App web (telefono e PC) che legge le classifiche in diretta da FICR (apirally.fi
 
 - Apre da sola il rally più recente su FICR (anche se in corso); si può sceglierne un altro dal menu.
 - Classifiche: shakedown, ogni PS (della prova o generale dopo la prova), finale. Filtro per classe e numero di righe.
-- Template: uno per sponsor (Eliotec, MEG, Asti Global), con anteprima dal vivo. La PS sceglie lo sponsor come nel Canva (PS1/4 Eliotec, PS2/5 MEG, PS3/6 Asti), ma si può cambiare.
+- Sponsor: un solo sfondo (`templates/story-base.jpg`, `post-base.jpg`) e il logo sponsor disegnato in basso a sinistra. I loghi arrivano dalla cartella Canva "Loghi Sponsor" e si scelgono con la ricerca. Ogni PS propone lo striscione previsto (PS1/4 Eliotec, PS2/5 MEG, PS3/6 Asti); "Automatico" torna a quello.
 - "Condividi" sul telefono apre il menu di condivisione (Instagram compreso); "Scarica PNG" salva il file.
 
-## Aggiungere o cambiare un template
+## Aggiungere sponsor
 
-1. In Canva fai una copia della pagina e togli titolo e righe della classifica (lascia sfondo, foto e loghi).
-2. Esporta in JPG 1080×1920 e salva in `templates/story-<id>.jpg`. Il post (`templates/post-<id>.jpg`, 1080×1350) è la parte alta della storia (0–500 px) unita alla parte bassa (1070–1920 px).
-3. Aggiungi lo sponsor in `templates/templates.json`.
+1. Metti il logo nella cartella Canva "Loghi Sponsor", con il nome dello sponsor.
+2. Il logo va esportato in PNG (fondo trasparente) e salvato in `templates/sponsors/<id>.png` (lato max 480 px).
+3. Aggiungilo in `templates/sponsors.json` (`id`, `name`, `file`; `psDefault` per le PS in cui proporlo; `banner: true` per gli striscioni già larghi, che non hanno il riquadro bianco).
+
+La posizione del logo è `sponsorSlot` in `templates/templates.json`.

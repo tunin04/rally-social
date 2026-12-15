@@ -8,7 +8,7 @@ const ROW_BG = '#eaeaea';
 
 const S = {
   cfg: null, events: [], event: null, races: [], race: null, shakedown: null,
-  stages: [], choice: null, kind: 'stage', fmt: 'story', sponsor: null, sponsorManual: false,
+  sponsors: [], stages: [], choice: null, kind: 'stage', fmt: 'story', sponsor: null, sponsorManual: false,
   rows: [], classes: [], cls: '', count: 5, title: '', titleManual: false,
   updatedAt: null, timer: null, loading: 0,
 };
@@ -153,14 +153,16 @@ function autoTitle() {
   return head + prov + '\n' + second;
 }
 function defaultSponsor() {
-  const sp = S.cfg.sponsors;
+  const sp = S.sponsors.filter(s => s.psDefault && s.psDefault.length);
+  if (!sp.length) return S.sponsors[0] ? S.sponsors[0].id : 'none';
   if (S.choice && S.choice.type === 'ps') {
-    const f = sp.find(s => (s.psDefault || []).includes(S.choice.n));
+    const f = sp.find(s => s.psDefault.includes(S.choice.n));
     if (f) return f.id;
     return sp[(S.choice.n - 1) % sp.length].id;
   }
   return sp[0].id;
 }
+const sponsorById = id => S.sponsors.find(s => s.id === id) || null;
 
 /* ---------- drawing ---------- */
 const imgCache = {};
@@ -184,12 +186,30 @@ function fitText(ctx, text, maxW, size) {
   while (s > 12 && ctx.measureText(text).width > maxW) { s -= 1; ctx.font = '700 ' + s + 'px ' + FONT; }
   return s;
 }
+function drawSponsor(ctx, slot, img, sp) {
+  const pad = sp.banner ? 0 : slot.pad;
+  const sc = Math.min((slot.width - 2 * pad) / img.width, (slot.height - 2 * pad) / img.height, sp.banner ? 1 : 3);
+  const w = Math.round(img.width * sc), h = Math.round(img.height * sc);
+  const x = slot.left, y = slot.bottom - h - 2 * pad;
+  if (!sp.banner) {
+    const r = 12, W = w + 2 * pad, H = h + 2 * pad;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + W, y, x + W, y + H, r); ctx.arcTo(x + W, y + H, x, y + H, r); ctx.arcTo(x, y + H, x, y, r); ctx.arcTo(x, y, x + W, y, r); ctx.closePath();
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+  }
+  ctx.drawImage(img, x + pad, y + pad, w, h);
+}
 async function render(canvas, fmtKey, sponsorId, rows, title) {
   const f = S.cfg.formats[fmtKey];
-  const bg = await loadImg('templates/' + f.file.replace('{id}', sponsorId));
+  const sp = sponsorById(sponsorId);
+  const [bg, logo] = await Promise.all([
+    loadImg('templates/' + f.file),
+    sp ? loadImg('templates/' + sp.file).catch(() => null) : null,
+  ]);
   canvas.width = f.width; canvas.height = f.height;
   const ctx = canvas.getContext('2d');
   ctx.drawImage(bg, 0, 0, f.width, f.height);
+  if (logo) drawSponsor(ctx, f.sponsorSlot, logo, sp);
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#000';
 
@@ -287,21 +307,20 @@ function fillClasses() {
   $('cls').innerHTML = '<option value="">Tutte</option>' + S.classes.map(c => '<option' + (c === S.cls ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
 }
 
-function buildTemplates() {
-  $('templates').innerHTML = S.cfg.sponsors.map(s => '<button type="button" class="tpl" data-id="' + esc(s.id) + '"><canvas></canvas><span>' + esc(s.name) + '</span></button>').join('');
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function buildSponsors() {
+  const tile = s => '<button type="button" class="sp" data-id="' + esc(s.id) + '" data-q="' + esc(norm(s.name)) + '">' +
+    (s.file ? '<img loading="lazy" alt="" src="templates/' + esc(s.file) + '">' : '<i>—</i>') + '<span>' + esc(s.name) + '</span></button>';
+  $('sponsors').innerHTML = tile({ id: 'none', name: 'Nessuno' }) + S.sponsors.map(tile).join('');
 }
-let thumbJob = 0;
-async function drawThumbs(rows, title) {
-  const job = ++thumbJob;
-  const off = document.createElement('canvas');
-  for (const b of $('templates').querySelectorAll('.tpl')) {
-    b.classList.toggle('on', b.dataset.id === S.sponsor);
-    await render(off, S.fmt, b.dataset.id, rows, title);
-    if (job !== thumbJob) return;
-    const c = b.querySelector('canvas');
-    c.width = 216; c.height = Math.round(216 * off.height / off.width);
-    c.getContext('2d').drawImage(off, 0, 0, c.width, c.height);
-  }
+function markSponsor() {
+  for (const b of $('sponsors').querySelectorAll('.sp')) b.classList.toggle('on', b.dataset.id === S.sponsor);
+  const sp = sponsorById(S.sponsor);
+  $('sponsorNow').textContent = sp ? sp.name : 'Nessuno sponsor';
+}
+function filterSponsors() {
+  const q = norm($('sponsorSearch').value.trim());
+  for (const b of $('sponsors').querySelectorAll('.sp')) b.hidden = !!q && !b.dataset.q.includes(q) && b.dataset.id !== S.sponsor;
 }
 
 async function redraw() {
@@ -310,7 +329,7 @@ async function redraw() {
   if (!S.titleManual) { S.title = title; $('title').value = title; }
   await render($('out'), S.fmt, S.sponsor, rows, title);
   $('stamp').textContent = S.updatedAt ? 'Dati FICR delle ' + S.updatedAt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + (rows.length ? '' : ' · nessun tempo ancora') : '';
-  drawThumbs(rows, title);
+  markSponsor();
 }
 
 async function guarded(msg, fn) {
@@ -373,7 +392,9 @@ function bind() {
     for (const x of $('format').children) x.classList.toggle('on', x === b);
     fillCount(); redraw();
   });
-  $('templates').addEventListener('click', e => { const b = e.target.closest('.tpl'); if (!b) return; S.sponsor = b.dataset.id; S.sponsorManual = true; redraw(); });
+  $('sponsors').addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b) return; S.sponsor = b.dataset.id; S.sponsorManual = true; redraw(); });
+  $('sponsorSearch').addEventListener('input', filterSponsors);
+  $('sponsorAuto').addEventListener('click', () => { S.sponsorManual = false; S.sponsor = defaultSponsor(); $('sponsorSearch').value = ''; filterSponsors(); redraw(); });
   $('title').addEventListener('input', e => { S.title = e.target.value; S.titleManual = true; redraw(); });
   $('resetTitle').addEventListener('click', () => { S.titleManual = false; redraw(); });
   $('count').addEventListener('change', e => { S.count = +e.target.value; redraw(); });
@@ -401,7 +422,9 @@ async function init() {
   try { S.cfg = await (await fetch('templates/templates.json', { cache: 'no-store' })).json(); }
   catch (e) { setStatus('Template non trovati.'); return; }
   $('canvaLink').href = S.cfg.canvaSource.editUrl;
-  buildTemplates(); fillCount();
+  try { S.sponsors = await (await fetch('templates/' + (S.cfg.sponsorsFile || 'sponsors.json'), { cache: 'no-store' })).json(); }
+  catch (e) { S.sponsors = []; }
+  buildSponsors(); fillCount();
   try { await document.fonts.load('700 40px Arimo'); } catch (e) { /* fallback font */ }
   try { await loadEvents(); } catch (e) { setStatus('Non riesco a leggere FICR (' + e.message + ').'); return; }
   fillEvents();

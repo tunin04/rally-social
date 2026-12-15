@@ -1,0 +1,383 @@
+[
+ {
+  "id": "eliotec",
+  "name": "Eliotec · striscione",
+  "file": "sponsors/banner-eliotec.png",
+  "psDefault": [
+   1,
+   4,
+   7,
+   10
+  ],
+  "banner": true
+ },
+ {
+  "id": "meg",
+  "name": "MEG · striscione",
+  "file": "sponsors/banner-meg.png",
+  "psDefault": [
+   2,
+   5,
+   8,
+   11
+  ],
+  "banner": true
+ },
+ {
+  "id": "asti",
+  "name": "Asti Global Insurance · striscione",
+  "file": "sponsors/banner-asti.png",
+  "psDefault": [
+   3,
+   6,
+   9,
+   12
+  ],
+  "banner": true
+ },
+ {
+  "id": "tecnopompe",
+  "name": "Tecnopompe",
+  "file": "sponsors/tecnopompe.jpg"
+ },
+ {
+  "id": "suzuki-tiesse",
+  "name": "Suzuki Tiesse",
+  "file": "sponsors/suzuki-tiesse.jpg"
+ },
+ {
+  "id": "security-gsm",
+  "name": "Security Gsm",
+  "file": "sponsors/security-gsm.jpg"
+ },
+ {
+  "id": "project",
+  "name": "Project",
+  "file": "sponsors/project.jpg"
+ },
+ {
+  "id": "roger-tuning",
+  "name": "Roger Tuning",
+  "file": "sponsors/roger-tuning.jpg"
+ },
+ {
+  "id": "omc",
+  "name": "OMC",
+  "file": "sponsors/omc.jpg"
+ },
+ {
+  "id": "noberasco",
+  "name": "Noberasco",
+  "file": "sponsors/noberasco.jpg"
+ },
+ {
+  "id": "asti-global",
+  "name": "Asti Global",
+  "file": "sponsors/asti-global.jpg"
+ },
+ {
+  "id": "new-tech",
+  "name": "New Tech",
+  "file": "sponsors/new-tech.jpg"
+ },
+ {
+  "id": "meg",
+  "name": "MEG",
+  "file": "sponsors/meg.jpg"
+ },
+ {
+  "id": "meazza",
+  "name": "Meazza",
+  "file": "sponsors/meazza.jpg"
+ },
+ {
+  "id": "loa",
+  "name": "LOA",
+  "file": "sponsors/loa.png"
+ },
+ {
+  "id": "la-ribota",
+  "name": "La Ribota",
+  "file": "sponsors/la-ribota.jpg"
+ },
+ {
+  "id": "hrx",
+  "name": "HRX",
+  "file": "sponsors/hrx.jpg"
+ },
+ {
+  "id": "giambarini",
+  "name": "Giambarini",
+  "file": "sponsors/giambarini.jpg"
+ },
+ {
+  "id": "esam",
+  "name": "ESAM",
+  "file": "sponsors/esam.png"
+ },
+ {
+  "id": "eliotec",
+  "name": "Eliotec",
+  "file": "sponsors/eliotec.png"
+ },
+ {
+  "id": "despar",
+  "name": "Despar",
+  "file": "sponsors/despar.jpg"
+ },
+ {
+  "id": "bfm",
+  "name": "BFM",
+  "file": "sponsors/bfm.jpg"
+ },
+ {
+  "id": "azimut",
+  "name": "Azimut",
+  "file": "sponsors/azimut.png"
+ },
+ {
+  "id": "attivar",
+  "name": "Attivar",
+  "file": "sponsors/attivar.jpg"
+ },
+ {
+  "id": "tipografia-piano",
+  "name": "Tipografia Piano",
+  "file": "sponsors/tipografia-piano.png"
+ },
+ {
+  "id": "rolling-pizza",
+  "name": "Rolling Pizza",
+  "file": "sponsors/rolling-pizza.jpg"
+ },
+ {
+  "id": "racingexperience",
+  "name": "Racingexperience",
+  "file": "sponsors/racingexperience.jpg"
+ },
+ {
+  "id": "masterprint",
+  "name": "Masterprint",
+  "file": "sponsors/masterprint.jpg"
+ },
+ {
+  "id": "lyra",
+  "name": "Lyra",
+  "file": "sponsors/lyra.jpg"
+ },
+ {
+  "id": "l-arangiuma",
+  "name": "l'Arangiuma",
+  "file": "sponsors/l-arangiuma.jpg"
+ },
+ {
+  "id": "guiotto",
+  "name": "Guiotto",
+  "file": "sponsors/guiotto.jpg"
+ },
+ {
+  "id": "effeci-impianti",
+  "name": "Effeci Impianti",
+  "file": "sponsors/effeci-impianti.jpg"
+ },
+ {
+  "id": "della-valle",
+  "name": "Della Valle",
+  "file": "sponsors/della-valle.jpg"
+ },
+ {
+  "id": "daffara",
+  "name": "Daffara",
+  "file": "sponsors/daffara.jpg"
+ },
+ {
+  "id": "cometec",
+  "name": "Cometec",
+  "file": "sponsors/cometec.jpg"
+ },
+ {
+  "id": "banca-di-asti",
+  "name": "Banca Di Asti",
+  "file": "sponsors/banca-di-asti.jpg"
+ },
+ {
+  "id": "balbosca",
+  "name": "Balbosca",
+  "file": "sponsors/balbosca.png"
+ },
+ {
+  "id": "autoricambi-novo",
+  "name": "Autoricambi Novo",
+  "file": "sponsors/autoricambi-novo.jpg"
+ },
+ {
+  "id": "arti-grafiche-mussotto",
+  "name": "Arti Grafiche Mussotto",
+  "file": "sponsors/arti-grafiche-mussotto.jpg"
+ },
+ {
+  "id": "valsania-automobili",
+  "name": "Valsania Automobili",
+  "file": "sponsors/valsania-automobili.jpg"
+ },
+ {
+  "id": "tecno",
+  "name": "Tecno",
+  "file": "sponsors/tecno.png"
+ },
+ {
+  "id": "tecno-2",
+  "name": "Tecno 2",
+  "file": "sponsors/tecno-2.jpg"
+ },
+ {
+  "id": "sport-forever",
+  "name": "Sport Forever",
+  "file": "sponsors/sport-forever.jpg"
+ },
+ {
+  "id": "signal-press",
+  "name": "Signal Press",
+  "file": "sponsors/signal-press.jpg"
+ },
+ {
+  "id": "progetto-porte",
+  "name": "Progetto Porte",
+  "file": "sponsors/progetto-porte.jpg"
+ },
+ {
+  "id": "ottica-sottile",
+  "name": "Ottica Sottile",
+  "file": "sponsors/ottica-sottile.jpg"
+ },
+ {
+  "id": "master-simec",
+  "name": "Master Simec",
+  "file": "sponsors/master-simec.png"
+ },
+ {
+  "id": "macelleria-torchio",
+  "name": "Macelleria Torchio",
+  "file": "sponsors/macelleria-torchio.jpg"
+ },
+ {
+  "id": "la-panineria",
+  "name": "La Panineria",
+  "file": "sponsors/la-panineria.jpg"
+ },
+ {
+  "id": "la-special",
+  "name": "La Special",
+  "file": "sponsors/la-special.jpg"
+ },
+ {
+  "id": "agos-intermedia",
+  "name": "Agos Intermedia",
+  "file": "sponsors/agos-intermedia.png"
+ },
+ {
+  "id": "gasprin",
+  "name": "Gasprin",
+  "file": "sponsors/gasprin.jpg"
+ },
+ {
+  "id": "edl",
+  "name": "EDL",
+  "file": "sponsors/edl.jpg"
+ },
+ {
+  "id": "consorzio-barbera",
+  "name": "Consorzio Barbera",
+  "file": "sponsors/consorzio-barbera.jpg"
+ },
+ {
+  "id": "color-one",
+  "name": "Color One",
+  "file": "sponsors/color-one.jpg"
+ },
+ {
+  "id": "belbo-sugheri",
+  "name": "Belbo Sugheri",
+  "file": "sponsors/belbo-sugheri.jpg"
+ },
+ {
+  "id": "pastificio-rey",
+  "name": "Pastificio Rey",
+  "file": "sponsors/pastificio-rey.jpg"
+ },
+ {
+  "id": "carpenteria-loreti",
+  "name": "Carpenteria Loreti",
+  "file": "sponsors/carpenteria-loreti.png"
+ },
+ {
+  "id": "terre-alfieri",
+  "name": "Terre Alfieri",
+  "file": "sponsors/terre-alfieri.jpg"
+ },
+ {
+  "id": "rapalino",
+  "name": "Rapalino",
+  "file": "sponsors/rapalino.png"
+ },
+ {
+  "id": "cantine-povero",
+  "name": "Cantine Povero",
+  "file": "sponsors/cantine-povero.jpg"
+ },
+ {
+  "id": "alice-progetto-benessere",
+  "name": "Alice Progetto Benessere",
+  "file": "sponsors/alice-progetto-benessere.jpg"
+ },
+ {
+  "id": "alfieri-centro-benessere",
+  "name": "Alfieri Centro Benessere",
+  "file": "sponsors/alfieri-centro-benessere.jpg"
+ },
+ {
+  "id": "rabino-azienda-agricola",
+  "name": "Rabino Azienda Agricola",
+  "file": "sponsors/rabino-azienda-agricola.jpg"
+ },
+ {
+  "id": "monroe",
+  "name": "Monroe",
+  "file": "sponsors/monroe.jpg"
+ },
+ {
+  "id": "ferraris-sei-castelli",
+  "name": "Ferraris Sei Castelli",
+  "file": "sponsors/ferraris-sei-castelli.jpg"
+ },
+ {
+  "id": "enoteca-regionale-colline-alfieri",
+  "name": "Enoteca Regionale Colline Alfieri",
+  "file": "sponsors/enoteca-regionale-colline-alfieri.jpg"
+ },
+ {
+  "id": "elsa",
+  "name": "Elsa",
+  "file": "sponsors/elsa.png"
+ },
+ {
+  "id": "cascina-chicco",
+  "name": "Cascina Chicco",
+  "file": "sponsors/cascina-chicco.png"
+ },
+ {
+  "id": "ca-vittoria",
+  "name": "Ca Vittoria",
+  "file": "sponsors/ca-vittoria.jpg"
+ },
+ {
+  "id": "arduino-verniciatura",
+  "name": "Arduino Verniciatura",
+  "file": "sponsors/arduino-verniciatura.jpg"
+ },
+ {
+  "id": "bar-otto",
+  "name": "Bar Otto",
+  "file": "sponsors/bar-otto.jpg"
+ }
+]
